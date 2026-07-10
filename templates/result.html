@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="result-card">
+
+        <h1>
+
+            <i class="fa-solid fa-square-poll-vertical"></i>
+
+            Prediction Result
+
+        </h1>
+
+        <div class="result-box">
+
+            <h2>
+
+                <i class="fa-solid fa-user"></i>
+
+                Student Name
+
+            </h2>
+
+            <p>
+
+                {{ student_name }}
+
+            </p>
+
+        </div>
+
+        <div class="result-box">
+
+            <h2>
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                Performance
+
+            </h2>
+
+            {% if prediction_color == "green" %}
+
+            <p class="prediction success">
+
+                {{ prediction }}
+
+            </p>
+
+            {% elif prediction_color == "orange" %}
+
+            <p class="prediction warning">
+
+                {{ prediction }}
+
+            </p>
+
+            {% else %}
+
+            <p class="prediction danger">
+
+                {{ prediction }}
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="result-box">
+
+            <h2>
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Confidence Score
+
+            </h2>
+
+            <p>
+
+                {{ confidence }}%
+
+            </p>
+
+        </div>
+
+        <div class="recommendation">
+
+            <h2>
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                Recommendations
+
+            </h2>
+
+            <ul>
+
+                {% for item in recommendation %}
+
+                <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <a href="/" class="btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Predict Another Student
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

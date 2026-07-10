@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Academic Performance Classification System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="header">
+
+<h1>
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+Student Academic Performance Classification System
+
+</h1>
+
+<p>
+
+AI Powered Student Performance Prediction
+
+</p>
+
+</div>
+
+<form action="/predict" method="POST">
+
+<div class="grid">
+
+<!-- Student Name -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-user"></i>
+
+Student Name
+
+</label>
+
+<input
+type="text"
+name="student_name"
+placeholder="Enter Student Name"
+required>
+
+</div>
+
+<!-- Age -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-calendar"></i>
+
+Age
+
+</label>
+
+<input
+type="number"
+name="age"
+min="15"
+max="35"
+required>
+
+</div>
+
+<!-- Gender -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-venus-mars"></i>
+
+Gender
+
+</label>
+
+<select
+name="gender"
+required>
+
+<option value="">Select</option>
+
+<option>Male</option>
+
+<option>Female</option>
+
+</select>
+
+</div>
+
+<!-- Attendance -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-user-check"></i>
+
+Attendance (%)
+
+</label>
+
+<input
+type="number"
+step="0.1"
+name="attendance"
+required>
+
+</div>
+
+<!-- Midterm -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-file-pen"></i>
+
+Midterm Score
+
+</label>
+
+<input
+type="number"
+step="0.1"
+name="midterm"
+required>
+
+</div>
+<!-- Final Score -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-file-circle-check"></i>
+
+Final Score
+
+</label>
+
+<input
+type="number"
+step="0.1"
+name="final"
+required>
+
+</div>
+
+<!-- Assignments -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-book"></i>
+
+Assignments Average
+
+</label>
+
+<input
+type="number"
+step="0.1"
+name="assignments"
+required>
+
+</div>
+
+<!-- Projects -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-diagram-project"></i>
+
+Projects Score
+
+</label>
+
+<input
+type="number"
+step="0.1"
+name="projects"
+required>
+
+</div>
+
+<!-- Study Hours -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-clock"></i>
+
+Study Hours / Week
+
+</label>
+
+<input
+type="number"
+step="0.1"
+name="study_hours"
+required>
+
+</div>
+
+<!-- Parent Education -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-user-graduate"></i>
+
+Parent Education
+
+</label>
+
+<select
+name="parent_education"
+required>
+
+<option value="">Select</option>
+
+<option>High School</option>
+
+<option>Diploma</option>
+
+<option>Graduate</option>
+
+<option>Post Graduate</option>
+
+<option>Doctorate</option>
+
+</select>
+
+</div>
+
+<!-- Internet -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-wifi"></i>
+
+Internet Access
+
+</label>
+
+<select
+name="internet"
+required>
+
+<option value="">Select</option>
+
+<option>Yes</option>
+
+<option>No</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Predict Performance
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
